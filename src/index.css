@@ -1,0 +1,150 @@
+@import "tailwindcss";
+
+@theme {
+  --color-ink: #050505;
+  --color-graphite: #0d0d0f;
+  --color-steel: #16171a;
+  --color-line: #26272b;
+  --color-mute: #8a8b91;
+  --color-srt: #e10600;
+  --color-srt-dim: #7a0400;
+  --font-display: "Oswald", "Arial Narrow", sans-serif;
+  --font-sans: "Inter", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+}
+
+html {
+  background: var(--color-ink);
+  color: #f2f2f2;
+  scroll-behavior: smooth;
+  -webkit-font-smoothing: antialiased;
+}
+body {
+  font-family: var(--font-sans);
+  overflow-x: hidden;
+}
+::selection { background: var(--color-srt); color: #fff; }
+
+/* thin scrollbar */
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: #050505; }
+::-webkit-scrollbar-thumb { background: #2a2a2e; border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: var(--color-srt); }
+
+.font-display { font-family: var(--font-display); letter-spacing: 0.02em; }
+.font-mono { font-family: var(--font-mono); }
+
+.eyebrow {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.32em;
+  text-transform: uppercase;
+  color: var(--color-srt);
+}
+
+.glass {
+  background: linear-gradient(180deg, rgba(22,23,26,0.72), rgba(10,10,12,0.72));
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid rgba(255,255,255,0.07);
+}
+
+.btn-srt {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  padding: 16px 28px;
+  font-family: var(--font-display);
+  font-weight: 500;
+  letter-spacing: 0.22em;
+  font-size: 14px;
+  text-transform: uppercase;
+  color: #fff;
+  background: var(--color-srt);
+  clip-path: polygon(12px 0, 100% 0, calc(100% - 12px) 100%, 0 100%);
+  transition: background 0.35s ease, transform 0.35s ease, box-shadow 0.35s ease;
+  box-shadow: 0 0 0 rgba(225,6,0,0);
+}
+.btn-srt:hover { background: #ff1a10; box-shadow: 0 10px 40px rgba(225,6,0,0.45); transform: translateY(-1px); }
+
+.btn-ghost {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 10px 16px;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #d8d8dc;
+  border: 1px solid #2b2c31;
+  background: rgba(255,255,255,0.02);
+  transition: all 0.3s ease;
+  user-select: none;
+}
+.btn-ghost:hover { border-color: #55565c; color: #fff; }
+.btn-ghost[data-active="true"] {
+  border-color: var(--color-srt);
+  color: #fff;
+  background: rgba(225,6,0,0.14);
+  box-shadow: inset 0 0 20px rgba(225,6,0,0.15);
+}
+
+.red-glow { filter: drop-shadow(0 0 28px rgba(225,6,0,0.45)); }
+
+.grain::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.05;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+}
+
+/* range input */
+input[type="range"].srt-range {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 4px;
+  background: linear-gradient(90deg, var(--color-srt) var(--fill, 0%), #2a2b30 var(--fill, 0%));
+  border-radius: 2px;
+  outline: none;
+}
+input[type="range"].srt-range::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 18px; height: 18px;
+  border-radius: 50%;
+  background: #fff;
+  border: 3px solid var(--color-srt);
+  cursor: pointer;
+  box-shadow: 0 0 16px rgba(225,6,0,0.6);
+}
+input[type="range"].srt-range::-moz-range-thumb {
+  width: 14px; height: 14px;
+  border-radius: 50%;
+  background: #fff;
+  border: 3px solid var(--color-srt);
+  cursor: pointer;
+}
+
+/* light streaks for final section */
+@keyframes streak {
+  0% { transform: translateX(-120%); opacity: 0; }
+  15% { opacity: 1; }
+  100% { transform: translateX(120%); opacity: 0; }
+}
+.streak {
+  position: absolute;
+  height: 1px;
+  width: 60%;
+  background: linear-gradient(90deg, transparent, var(--color-srt), transparent);
+  animation: streak 3.6s cubic-bezier(0.6, 0, 0.3, 1) infinite;
+  box-shadow: 0 0 12px var(--color-srt);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .streak { animation: none; opacity: 0.4; }
+}

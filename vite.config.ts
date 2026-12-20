@@ -4,6 +4,8 @@ import tailwindcss from '@tailwindcss/vite'
 import { resolve } from 'node:path'
 
 export default defineConfig({
+  // relative base: works on GitHub Pages (/dodge-project/) and on localhost
+  base: './',
   plugins: [react(), tailwindcss()],
   build: {
     chunkSizeWarningLimit: 1600,
